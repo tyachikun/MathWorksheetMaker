@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>計算プリント作成ツール</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="計算プリント">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%232563eb'/%3E%3Ctext x='96' y='120' font-family='Arial' font-size='80' fill='white' text-anchor='middle'%3E📝%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>計算プリント作成ツール</h1>
+            <p>小学生向けの計算プリントを簡単に作成できます</p>
+        </header>
+
+        <main class="main-content">
+            <div class="settings-panel">
+                <div class="mobile-toggle">
+                    <button id="toggleSettings" class="toggle-btn">
+                        <span class="toggle-icon">⚙️</span>
+                        設定を表示/非表示
+                    </button>
+                </div>
+                <div class="settings-content">
+                    <div class="problem-type-selector">
+                        <h2>問題の種類</h2>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="problemType" value="basic" checked>
+                                基本計算
+                            </label>
+                            <label>
+                                <input type="radio" name="problemType" value="written">
+                                筆算
+                            </label>
+                            <label>
+                                <input type="radio" name="problemType" value="fraction">
+                                分数
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="operation-selector">
+                        <h2>計算の種類</h2>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="operation" value="addition" checked>
+                                たしざん
+                            </label>
+                            <label>
+                                <input type="radio" name="operation" value="subtraction">
+                                ひきざん
+                            </label>
+                            <label>
+                                <input type="radio" name="operation" value="mixed">
+                                混合（たし・ひき）
+                            </label>
+                            <label>
+                                <input type="radio" name="operation" value="multiplication">
+                                かけざん
+                            </label>
+                            <label>
+                                <input type="radio" name="operation" value="division">
+                                わりざん
+                            </label>
+                            <label>
+                                <input type="radio" name="operation" value="mixedMultDiv">
+                                混合（かけ・わり）
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="problem-settings">
+                        <h2>問題設定</h2>
+                        
+                        <div class="setting-group">
+                            <label for="problemCount">問題数:</label>
+                            <select id="problemCount">
+                                <!-- 動的に生成される -->
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="sheetCount">シート数 (1-999):</label>
+                            <input type="number" id="sheetCount" min="1" max="999" value="1">
+                        </div>
+
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="blankProblem">
+                                虫食い問題
+                            </label>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="digits1">1つ目の数 (10～9999999999):</label>
+                            <input type="number" id="digits1" min="10" max="9999999999" value="100">
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="digits2">2つ目の数 (10～9999999999):</label>
+                            <input type="number" id="digits2" min="10" max="9999999999" value="100">
+                        </div>
+
+                        <div class="setting-group carry-over-setting">
+                            <label>
+                                <input type="checkbox" id="carryOver">
+                                繰り上がりあり
+                            </label>
+                        </div>
+
+                        <div class="setting-group borrowing-setting" style="display: none;">
+                            <label>
+                                <input type="checkbox" id="borrowing">
+                                繰り下がりあり
+                            </label>
+                        </div>
+
+                        <div class="setting-group remainder-setting" style="display: none;">
+                            <label>
+                                <input type="checkbox" id="remainder">
+                                あまりあり
+                            </label>
+                        </div>
+
+                        <div class="setting-group remainder-setting-multdiv" style="display: none;">
+                            <label>
+                                <input type="checkbox" id="remainderMultDiv">
+                                あまりあり
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="generateBtn" class="btn btn-primary">プリント作成</button>
+                        <div class="preview-buttons">
+                            <button id="previewProblemsBtn" class="btn btn-preview">問題</button>
+                            <button id="previewAnswersBtn" class="btn btn-preview">解答</button>
+                            <button id="previewAnswerListBtn" class="btn btn-preview">解答一覧</button>
+                        </div>
+                        <div class="print-selection">
+                            <label>
+                                <input type="checkbox" id="printProblems" checked>
+                                問題を印刷
+                            </label>
+                            <label>
+                                <input type="checkbox" id="printAnswers">
+                                解答を印刷
+                            </label>
+                            <label>
+                                <input type="checkbox" id="printAnswerList">
+                                解答一覧を印刷
+                            </label>
+                        </div>
+                        <button id="printBtn" class="btn btn-outline" style="display: none;">印刷</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-area">
+                <div id="worksheetPreview" class="worksheet-preview">
+                    <p class="placeholder">設定を選択してプリントを作成してください</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/errorHandler.js"></script>
+    <script src="js/numberRangeGenerator.js"></script>
+    <script src="js/mixedOperationGenerator.js"></script>
+    <script src="js/problemGenerator.js"></script>
+    <script src="js/worksheetRenderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
