@@ -98,8 +98,12 @@ class MathWorksheetApp {
         const settingsContent = document.querySelector('.settings-content');
         
         if (toggleBtn && settingsContent) {
-            toggleBtn.addEventListener('click', () => {
+            toggleBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Toggle button clicked');
                 settingsContent.classList.toggle('show');
+                console.log('Settings content classes:', settingsContent.className);
                 
                 // アイコンの変更
                 const icon = toggleBtn.querySelector('.toggle-icon');
@@ -109,6 +113,8 @@ class MathWorksheetApp {
                     icon.textContent = '⚙️';
                 }
             });
+        } else {
+            console.warn('Toggle button or settings content not found');
         }
 
         // 問題種類変更

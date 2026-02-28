@@ -876,16 +876,23 @@ body {
     }
     
     .settings-content {
-        display: none;
+        display: none !important;
         background: white;
         padding: 20px;
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         margin-bottom: 15px;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        transition: all 0.3s ease-out !important;
     }
     
     .settings-content.show {
-        display: block;
+        display: block !important;
+        max-height: 2000px !important;
+        overflow: visible !important;
+        opacity: 1 !important;
         animation: slideDown 0.3s ease-out;
     }
     
